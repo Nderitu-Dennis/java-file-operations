@@ -1,4 +1,5 @@
-import javax.imageio.IIOException;
+package characterstreams;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
@@ -44,7 +45,14 @@ public class Main {
 *
 * OTHER WAYS TO WRITE TO FILES
 *   1. BufferedWriter - better for large text files, because it is faster and supports handy features.
-    2. FileOutputStream - best for binary data (images, audio, PDFs)*/
+    2. FileOutputStream - best for binary data (images, audio, PDFs)
+    *
+    * * OTHER WAYS TO READ FILES
+    1. Scanner - best for simple text and when you want to parse numbers or words easily.
+    2. BufferedReader - best for large text files, because it is faster and reads line by line.
+    3. FileInputStream - best for binary data (images, audio, PDFs) or when you need full control of raw bytes.
+
+*/
 
     public static void writeFile(){
         try {
@@ -68,17 +76,18 @@ public class Main {
 //    reading a file
     public static void readFile(){
 
-       try {
-           File readFile = new File("maz.txt");
+
+              File readFile = new File("maz.txt");
            System.out.println("Can read? " + readFile.canRead());
            System.out.println("exists? " + readFile.exists());
-           Scanner scanner = new Scanner(readFile);
+
+          try( Scanner scanner = new Scanner(readFile)){ // used try-with-resources, scanner will auto close
 
            while (scanner.hasNextLine()){ // check if the file has other lines of text
              String output = scanner.nextLine(); // continue reading
                System.out.println(output);
            }
-           scanner.close();
+          // scanner.close();
 
        } catch (FileNotFoundException e){
            System.out.println("something bad has happened: " + e.getMessage());
